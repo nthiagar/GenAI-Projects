@@ -92,13 +92,24 @@ pip install cohere
 pip install spotipy
 ```
 ---
+🔐 API Keys Required
+This project uses external APIs (OpenAI, Cohere, Spotify), which require API keys. For security, keys are not included.
 
-⚠️ This project uses a .env file to manage API keys. Please create a .env file in the root directory with the following variables:
+If you're running this in Google Colab, you can simply add your API keys manually using:
+
 ```
-OPENAI_API_KEY=your-key-here
-COHERE_API_KEY=your-key-here
-SPOTIFY_CLIENT_ID=your-client-id
-SPOTIFY_CLIENT_SECRET=your-client-secret
+# 🔐 Add your API key below
+openai.api_key = "your-key-here"
 ```
+
+Or better:
+
+```
+import getpass
+openai.api_key = getpass.getpass("Enter your OpenAI API key: ")
+```
+
+Replace similar lines for Cohere and Spotify if needed.
+⚠️ Do not upload your keys to GitHub or Google Drive.
 
 Feel free to fork, build on top, or just explore the ideas 💡
